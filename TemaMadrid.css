@@ -1,0 +1,117 @@
+.reveal {
+  --madrid-blue: #174a7e;
+  --madrid-blue-dark: #12365b;
+  --madrid-blue-light: #e8eef5;
+  --madrid-text: #222;
+
+  color: var(--madrid-text);
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+}
+
+/* Quadros brancos; sem faixa de título */
+.reveal .slides section {
+  box-sizing: border-box;
+  padding: 0.65em 0.9em 1.2em;
+  text-align: left;
+  background: #fff;
+}
+
+/* Título azul, sem fundo preenchido */
+.reveal .slides section h2:first-child {
+  margin: 0 0 0.55em;
+  padding: 0 0 0.15em;
+  color: var(--madrid-blue);
+  background: transparent;
+  border-bottom: 0.04em solid var(--madrid-blue-light);
+  font-size: 1.05em;
+  font-weight: 600;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+
+/* Título da capa */
+.reveal .slides section h1 {
+  color: var(--madrid-blue);
+  font-size: 1.55em;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Subtítulos */
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  color: var(--madrid-blue-dark);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Blocos destacados, com cantos arredondados e sombra discreta */
+.reveal blockquote {
+  width: 90%;
+  padding: 0.45em 0.7em;
+  color: var(--madrid-text);
+  background: var(--madrid-blue-light);
+  border: 0.04em solid #c5d2e0;
+  border-left: 0.16em solid var(--madrid-blue);
+  border-radius: 0.18em;
+  box-shadow: 0 0.08em 0.16em rgba(0, 0, 0, 0.16);
+  font-style: normal;
+}
+
+/* Listas e texto */
+.reveal p,
+.reveal li {
+  line-height: 1.3;
+}
+
+.reveal li::marker {
+  color: var(--madrid-blue);
+}
+
+/* Tabelas */
+.reveal table {
+  border-collapse: collapse;
+  font-size: 0.82em;
+}
+
+.reveal table th {
+  color: #fff;
+  background: var(--madrid-blue);
+}
+
+.reveal table th,
+.reveal table td {
+  padding: 0.25em 0.45em;
+  border: 1px solid #bdcbd9;
+}
+
+/* Código */
+.reveal pre {
+  border-top: 0.12em solid var(--madrid-blue);
+  box-shadow: none;
+}
+
+.reveal code {
+  color: var(--madrid-blue-dark);
+}
+
+/* Indicadores da apresentação */
+.reveal .progress {
+  color: var(--madrid-blue);
+}
+
+.reveal .controls {
+  color: var(--madrid-blue);
+}
+
+.reveal .slide-number {
+  color: #fff;
+  background: var(--madrid-blue);
+  padding: 0.15em 0.45em;
+  font-size: 0.45em;
+}

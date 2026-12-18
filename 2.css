@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Tema "Madrid" do LaTeX Beamer em CSS
+   --------------------------------------------------------------------------
+   Estrutura HTML esperada:
+
+   <section class="slide">
+     <h2 class="frametitle">Título do slide</h2>
+     <div class="content">
+       <ul><li>Item</li></ul>
+       <div class="block"><div class="block-title">Bloco</div><div class="block-body">…</div></div>
+       <div class="block alert">…</div>
+       <div class="block example">…</div>
+     </div>
+     <footer class="footline">
+       <span class="author">Autor</span>
+       <span class="title">Título curto</span>
+       <span class="date">2026 <span class="page"></span></span>
+     </footer>
+   </section>
+
+   O número do slide é automático: <span class="page"></span> no rodapé.
+   ========================================================================== */
+
+:root {
+  /* Cores do Beamer (structure = RGB 51,51,179) */
+  --structure: #3333b3;
+  --structure-75: #262686;          /* structure!75!black */
+  --structure-50: #19195a;          /* structure!50!black */
+  --structure-20: #d6d6f0;          /* structure!20!white */
+  --alert: #b30000;                 /* alerted text */
+  --alert-bg: #f5d6d6;
+  --example: #006400;               /* example text */
+  --example-bg: #d6ebd6;
+  --text: #000;
+  --bg: #fff;
+  --font: "Latin Modern Sans", "CMU Sans Serif", "Computer Modern Sans",
+          "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e8e8e8;
+  font-family: var(--font);
+  color: var(--text);
+  counter-reset: slide;
+}
+
+/* ---------- Slide (proporção 16:9, use .ratio-43 para 4:3) ---------- */
+.slide {
+  position: relative;
+  width: min(100vw, 960px);
+  aspect-ratio: 16 / 9;
+  margin: 1.5rem auto;
+  background: var(--bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  counter-increment: slide;
+  font-size: clamp(11px, 2.1vw, 20px);
+}
+.slide.ratio-43 { aspect-ratio: 4 / 3; width: min(100vw, 800px); }
+
+/* ---------- Título do frame ---------- */
+.frametitle {
+  margin: 0;
+  padding: .9em 1.6em .5em;
+  font-size: 1.6em;
+  font-weight: bold;
+  color: var(--structure);
+  line-height: 1.15;
+}
+
+/* ---------- Conteúdo ---------- */
+.content {
+  flex: 1;
+  padding: .4em 2.2em;
+  line-height: 1.35;
+  overflow: hidden;
+}
+
+/* Listas: marcadores triangulares como no Beamer */
+ul, ol { padding-left: 1.3em; margin: .5em 0; }
+ul { list-style: none; }
+ul > li { position: relative; margin: .45em 0; }
+ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: .38em;
+  border-style: solid;
+  border-width: .3em 0 .3em .5em;
+  border-color: transparent transparent transparent var(--structure);
+}
+ul ul > li::before {                    /* 2º nível: triângulo menor */
+  top: .42em;
+  border-width: .22em 0 .22em .38em;
+}
+ul ul ul > li::before {                 /* 3º nível: pequeno quadrado */
+  top: .5em;
+  border: 0;
+  width: .35em;
+  height: .35em;
+  background: var(--structure);
+}
+ol { list-style: none; counter-reset: item; }
+ol > li { counter-increment: item; position: relative; margin: .45em 0; }
+ol > li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: -1.3em;
+  color: var(--structure);
+  font-weight: bold;
+}
+
+a { color: var(--structure); text-decoration: none; }
+a:hover { text-decoration: underline; }
+em, .emph { font-style: italic; }
+strong, .structure { color: var(--structure); }
+.alert-text { color: var(--alert); font-weight: bold; }
+
+/* ---------- Blocos ---------- */
+.block {
+  margin: .8em 0;
+  border-radius: .3em;
+  overflow: hidden;
+  background: var(--structure-20);
+  box-shadow: .12em .12em .25em rgba(0, 0, 0, .25);
+}
+.block-title {
+  padding: .3em .8em;
+  background: var(--structure);
+  color: #fff;
+  font-weight: bold;
+}
+.block-body { padding: .5em .8em; }
+.block-body > :first-child { margin-top: 0; }
+.block-body > :last-child { margin-bottom: 0; }
+
+.block.alert   { background: var(--alert-bg); }
+.block.alert   .block-title { background: var(--alert); }
+.block.example { background: var(--example-bg); }
+.block.example .block-title { background: var(--example); }
+
+/* ---------- Tabelas ---------- */
+table { border-collapse: collapse; margin: .6em auto; }
+th, td { padding: .3em .9em; text-align: center; }
+thead tr { border-top: .1em solid var(--structure); border-bottom: .06em solid var(--structure); }
+tbody tr:last-child { border-bottom: .1em solid var(--structure); }
+th { color: var(--structure); }
+
+/* ---------- Rodapé estilo Madrid (3 caixas) ---------- */
+.footline {
+  display: flex;
+  height: 2.1em;
+  font-size: .62em;
+  color: #fff;
+  line-height: 2.1em;
+}
+.footline > span { padding: 0 1.2em; white-space: nowrap; }
+.footline .author { flex: 0 0 25%; background: var(--structure-50); text-align: center; }
+.footline .title  { flex: 1;        background: var(--structure-75); text-align: center; overflow: hidden; text-overflow: ellipsis; }
+.footline .date   { flex: 0 0 20%;  background: var(--structure);    text-align: right; }
+.footline .page::before { content: counter(slide); }
+
+/* ---------- Slide de título ---------- */
+.slide.titlepage { text-align: center; }
+.titlepage .content { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.titlepage .maintitle {
+  margin: 0 0 .2em;
+  font-size: 2em;
+  font-weight: bold;
+  color: var(--structure);
+}
+.titlepage .subtitle  { font-size: 1.2em; color: var(--structure); margin-bottom: 1.4em; }
+.titlepage .author-name { font-size: 1.1em; margin-bottom: .3em; }
+.titlepage .institute { font-size: .85em; margin-bottom: .6em; }
+.titlepage .date-line { font-size: .85em; }
+
+/* ---------- Impressão: um slide por página ---------- */
+@media print {
+  body { background: #fff; }
+  .slide { margin: 0; box-shadow: none; page-break-after: always; width: 100%; }
+}
